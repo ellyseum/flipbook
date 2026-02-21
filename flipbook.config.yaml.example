@@ -1,0 +1,58 @@
+version: 1
+
+app:
+  url: "http://localhost:5173"
+  # startCommand: "npm run dev"       # Optional: auto-start the dev server
+  registrationTimeout: 10000
+
+capture:
+  defaultViewport: mobile
+  deviceScaleFactor: 2
+  defaultWaitStrategy: immediate       # immediate | network-idle | animation-end | <ms>
+  defaultClip: page                    # page | element
+  defaultMargin: 16                    # margin around element when clip: element (px)
+
+themes:
+  - light
+  - dark
+
+states:
+  - id: welcome.slide1
+    screen: welcome
+    group: onboarding
+    tags: [entry-point]
+
+  - id: registration.form
+    screen: registration
+    group: onboarding
+    tags: [form]
+    subStates:
+      - id: hover
+        action: hover
+        selector: ".submit-button"
+        captureClip: element           # crop screenshot to just the button
+        captureMargin: 24              # with 24px of breathing room
+      - id: focus
+        action: focus
+        selector: ".email-input"
+        captureClip: element
+        captureMargin: 16
+      - id: error
+        action: custom
+        selector: ".form-container"
+        captureClip: element
+        captureMargin: 32              # wider margin to show error context
+
+  - id: registration.error
+    screen: registration
+    group: onboarding
+    tags: [form, validation]
+    waitStrategy: 200                  # wait 200ms for error animation
+
+presets:
+  full-regression:
+    viewports: [mobile, tablet, desktop]
+    themes: [light, dark]
+  mobile-quick:
+    viewports: [mobile]
+    themes: [light]

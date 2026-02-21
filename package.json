@@ -1,0 +1,57 @@
+{
+  "name": "@ellyseum/flipbook",
+  "version": "0.1.0",
+  "description": "LLM-driven UI state testing tool — MCP server for visual state machine capture",
+  "license": "MIT",
+  "author": "Jocelyn Elden <jocelyn@ellyseum.dev>",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "bin": {
+    "flipbook": "bin/flipbook.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./client": {
+      "types": "./dist/client/index.d.ts",
+      "import": "./dist/client/index.js"
+    },
+    "./client/adapters/generic": {
+      "types": "./dist/client/adapters/generic.d.ts",
+      "import": "./dist/client/adapters/generic.js"
+    },
+    "./client/adapters/stinger": {
+      "types": "./dist/client/adapters/stinger.d.ts",
+      "import": "./dist/client/adapters/stinger.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "serve": "node dist/mcp/server.js",
+    "lint": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.26.0",
+    "playwright": "^1.50.0",
+    "yaml": "^2.7.0",
+    "zod": "^3.24.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.7.0",
+    "vitest": "^3.0.0"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "files": [
+    "dist",
+    "bin"
+  ]
+}

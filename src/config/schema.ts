@@ -24,7 +24,7 @@ const stateSchema = z.object({
   tags: z.array(z.string()).optional(),
   waitStrategy: waitStrategySchema.optional(),
   subStates: z.array(subStateSchema).optional(),
-  variables: z.record(z.string()).optional(),
+  variables: z.record(z.string(), z.string()).optional(),
 });
 
 const presetSchema = z.object({
@@ -45,10 +45,10 @@ export const flipbookConfigSchema = z.object({
     defaultWaitStrategy: waitStrategySchema.default('immediate'),
     defaultClip: z.enum(['page', 'element']).default('page'),
     defaultMargin: z.number().int().min(0).default(16),
-  }).default({}),
+  }).prefault({}),
   themes: z.array(z.string()).default(['light']),
   states: z.array(stateSchema).default([]),
-  presets: z.record(presetSchema).default({}),
+  presets: z.record(z.string(), presetSchema).default({}),
 });
 
 export type FlipbookConfig = z.infer<typeof flipbookConfigSchema>;

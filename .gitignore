@@ -1,3 +1,16 @@
 node_modules/
 dist/
 .flipbook/
+
+# local agent tooling
+.claude/
+.cursor/
+.cursorrules
+CLAUDE.md
+AGENTS.md
+GEMINI.md
+.github/copilot-instructions.md
+.context/
+.omega/
+plans/
+docs/superpowers/

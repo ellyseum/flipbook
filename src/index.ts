@@ -38,6 +38,7 @@ export class FlipbookEngine {
   private context: BrowserContext | null = null;
   private currentRunId: string | null = null;
   private captureCount = 0;
+  private lastStateId: string | null = null;
   private connected = false;
 
   constructor(config: FlipbookConfig, storage?: StorageProvider) {
@@ -117,6 +118,7 @@ export class FlipbookEngine {
       ({ id, v }) => (window as Window).__flipbook__!.goTo(id, v),
       { id: stateId, v: vars ?? {} },
     );
+    this.lastStateId = stateId;
   }
 
   /** Set the viewport on the current page */
@@ -131,9 +133,10 @@ export class FlipbookEngine {
     this.ensureConnected();
     if (!this.currentRunId) await this.startRun();
 
-    const currentState = await this.page!.evaluate(
-      () => (window as Window).__flipbook__?.currentState?.() ?? 'unknown',
+    const reported = await this.page!.evaluate(
+      () => (window as Window).__flipbook__?.currentState?.() ?? null,
     );
+    const currentState = reported ?? this.lastStateId ?? 'unknown';
 
     const filename = buildFilename(
       currentState,

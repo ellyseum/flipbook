@@ -19,7 +19,7 @@ export interface GenericAdapterConfig {
 /**
  * Generic adapter for URL-routed apps with CSS class state toggling.
  *
- * Designed for static wireframes (like VC onboarding) where each state
+ * Designed for static wireframes where each state
  * is a URL + optional CSS class combination.
  */
 export function createGenericAdapter(config: GenericAdapterConfig): IFlipbookApp {
